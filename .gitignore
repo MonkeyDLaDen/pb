@@ -1,0 +1,36 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Java / Maven
+target/
+.flattened-pom.xml
+.m2repo/
+.run/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+auto-imports.d.ts
+components.d.ts
+
+# Test / coverage output
+coverage/
+tests/**/coverage/
+tests/e2e/reports/
+selenium-debug.log

@@ -1,0 +1,261 @@
+﻿# 寮€鍙戠幆澧冮厤缃?
+server:
+  # 鏈嶅姟鍣ㄧ殑HTTP绔彛锛岄粯璁や负8080
+  port: 8080
+  servlet:
+    # 搴旂敤鐨勮闂矾寰?
+    context-path: /
+  # undertow 閰嶇疆
+  undertow:
+    # HTTP post鍐呭鐨勬渶澶уぇ灏忋€傚綋鍊间负-1鏃讹紝榛樿鍊间负澶у皬鏄棤闄愮殑
+    max-http-post-size: ${BANXU_MAX_HTTP_POST_SIZE:20MB}
+    # 浠ヤ笅鐨勯厤缃細褰卞搷buffer,杩欎簺buffer浼氱敤浜庢湇鍔″櫒杩炴帴鐨処O鎿嶄綔,鏈夌偣绫讳技netty鐨勬睜鍖栧唴瀛樼鐞?
+    # 姣忓潡buffer鐨勭┖闂村ぇ灏?瓒婂皬鐨勭┖闂磋鍒╃敤瓒婂厖鍒?
+    buffer-size: 512
+    # 鏄惁鍒嗛厤鐨勭洿鎺ュ唴瀛?
+    direct-buffers: true
+    threads:
+      # 璁剧疆IO绾跨▼鏁? 瀹冧富瑕佹墽琛岄潪闃诲鐨勪换鍔?瀹冧滑浼氳礋璐ｅ涓繛鎺? 榛樿璁剧疆姣忎釜CPU鏍稿績涓€涓嚎绋?
+      io: 8
+      # 闃诲浠诲姟绾跨▼姹? 褰撴墽琛岀被浼約ervlet璇锋眰闃诲鎿嶄綔, undertow浼氫粠杩欎釜绾跨▼姹犱腑鍙栧緱绾跨▼,瀹冪殑鍊艰缃彇鍐充簬绯荤粺鐨勮礋杞?
+      worker: 256
+
+captcha:
+  # 鏄惁鍚敤楠岃瘉鐮佹牎楠?
+  enable: true
+  # 楠岃瘉鐮佺被鍨?math 鏁扮粍璁＄畻 char 瀛楃楠岃瘉
+  type: math
+  # 鏁板瓧楠岃瘉鐮佷綅鏁?
+  numberLength: 1
+  # 瀛楃楠岃瘉鐮侀暱搴?
+  charLength: 4
+
+# 鏃ュ織閰嶇疆
+logging:
+  level:
+    org.dromara: @logging.level@
+    org.springframework: warn
+    org.mybatis.spring.mapper: error
+    org.apache.fury: warn
+  config: classpath:logback-plus.xml
+
+# 鐢ㄦ埛閰嶇疆
+user:
+  password:
+    # 瀵嗙爜鏈€澶ч敊璇鏁?
+    maxRetryCount: 5
+    # 瀵嗙爜閿佸畾鏃堕棿锛堥粯璁?0鍒嗛挓锛?
+    lockTime: 10
+
+# Spring閰嶇疆
+spring:
+  application:
+    name: banxu
+  threads:
+    # 寮€鍚櫄鎷熺嚎绋?浠卝dk21鍙敤
+    virtual:
+      enabled: false
+  task:
+    execution:
+      # 浠?springboot 3.5 寮€濮?spring鑷甫绾跨▼姹?
+      # 涓嶅啀闇€瑕?AsyncConfig涓嶵hreadPoolConfig 鍙洿鎺ユ敞鍏ョ嚎绋嬫睜浣跨敤
+      thread-name-prefix: async-
+      # 鐢眘pring鑷繁鍒濆鍖栫嚎绋嬫睜
+      mode: force
+  # 璧勬簮淇℃伅
+  messages:
+    # 鍥介檯鍖栬祫婧愭枃浠惰矾寰?
+    basename: i18n/messages
+  profiles:
+    active: @profiles.active@
+  # 鏂囦欢涓婁紶
+  servlet:
+    multipart:
+      # 鍗曚釜鏂囦欢澶у皬
+      max-file-size: 10MB
+      # 璁剧疆鎬讳笂浼犵殑鏂囦欢澶у皬
+      max-request-size: 20MB
+  mvc:
+    # 璁剧疆闈欐€佽祫婧愯矾寰?闃叉鎵€鏈夎姹傞兘鍘绘煡闈欐€佽祫婧?
+    static-path-pattern: /static/**
+    format:
+      date-time: yyyy-MM-dd HH:mm:ss
+  jackson:
+    # 鏃ユ湡鏍煎紡鍖?
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      # 鏍煎紡鍖栬緭鍑?
+      indent_output: false
+      # 蹇界暐鏃犳硶杞崲鐨勫璞?
+      fail_on_empty_beans: false
+    deserialization:
+      # 鍏佽瀵硅薄蹇界暐json涓笉瀛樺湪鐨勫睘鎬?
+      fail_on_unknown_properties: false
+
+# Sa-Token閰嶇疆
+sa-token:
+  # token鍚嶇О (鍚屾椂涔熸槸cookie鍚嶇О)
+  token-name: Authorization
+  # 鏄惁鍏佽鍚屼竴璐﹀彿骞跺彂鐧诲綍 (涓簍rue鏃跺厑璁镐竴璧风櫥褰? 涓篺alse鏃舵柊鐧诲綍鎸ゆ帀鏃х櫥褰?
+  is-concurrent: true
+  # 鍦ㄥ浜虹櫥褰曞悓涓€璐﹀彿鏃讹紝鏄惁鍏辩敤涓€涓猼oken (涓簍rue鏃舵墍鏈夌櫥褰曞叡鐢ㄤ竴涓猼oken, 涓篺alse鏃舵瘡娆＄櫥褰曟柊寤轰竴涓猼oken)
+  is-share: false
+  # jwt绉橀挜
+  jwt-secret-key: ${BANXU_JWT_SECRET:abcdefghijklmnopqrstuvwxyz}
+
+# security閰嶇疆
+security:
+  # 鎺掗櫎璺緞
+  excludes:
+    - /*.html
+    - /**/*.html
+    - /**/*.css
+    - /**/*.js
+    - /favicon.ico
+    - /error
+    - /*/api-docs
+    - /*/api-docs/**
+    - /warm-flow-ui/config
+  cors:
+    allowed-origin-patterns: ${BANXU_CORS_ALLOWED_ORIGINS:http://localhost,http://127.0.0.1}
+    allowed-methods: ${BANXU_CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}
+    allowed-headers: ${BANXU_CORS_ALLOWED_HEADERS:Authorization,clientid,Content-Type,Accept,Origin,X-Requested-With}
+    allow-credentials: ${BANXU_CORS_ALLOW_CREDENTIALS:true}
+
+# 澶氱鎴烽厤缃?
+tenant:
+  # 鏄惁寮€鍚?
+  enable: true
+  # 鎺掗櫎琛?
+  excludes:
+    - sys_menu
+    - sys_tenant
+    - sys_tenant_package
+    - sys_role_dept
+    - sys_role_menu
+    - sys_user_post
+    - sys_user_role
+    - sys_client
+    - sys_oss_config
+    - flow_spel
+
+# MyBatisPlus閰嶇疆
+# https://baomidou.com/config/
+mybatis-plus:
+  # 鑷畾涔夐厤缃?鏄惁鍏ㄥ眬寮€鍚€昏緫鍒犻櫎 鍏抽棴鍚?鎵€鏈夐€昏緫鍒犻櫎鍔熻兘灏嗗け鏁?
+  enableLogicDelete: true
+  # 澶氬寘鍚嶄娇鐢?渚嬪 org.dromara.**.mapper,org.xxx.**.mapper
+  mapperPackage: org.dromara.**.mapper
+  # 瀵瑰簲鐨?XML 鏂囦欢浣嶇疆
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 瀹炰綋鎵弿锛屽涓猵ackage鐢ㄩ€楀彿鎴栬€呭垎鍙峰垎闅?
+  typeAliasesPackage: org.dromara.**.domain
+  global-config:
+    dbConfig:
+      # 涓婚敭绫诲瀷
+      # AUTO 鑷 NONE 绌?INPUT 鐢ㄦ埛杈撳叆 ASSIGN_ID 闆姳 ASSIGN_UUID 鍞竴 UUID
+      # 濡傞渶鏀逛负鑷 闇€瑕佸皢鏁版嵁搴撹〃鍏ㄩ儴璁剧疆涓鸿嚜澧?
+      idType: ASSIGN_ID
+
+# 鏁版嵁鍔犲瘑
+mybatis-encryptor:
+  # 鏄惁寮€鍚姞瀵?
+  enable: false
+  # 榛樿鍔犲瘑绠楁硶
+  algorithm: BASE64
+  # 缂栫爜鏂瑰紡 BASE64/HEX銆傞粯璁ASE64
+  encode: BASE64
+  # 瀹夊叏绉橀挜 瀵圭О绠楁硶鐨勭閽?濡傦細AES锛孲M4
+  password:
+  # 鍏閽?闈炲绉扮畻娉曠殑鍏閽?濡傦細SM2锛孯SA
+  publicKey:
+  privateKey:
+
+# api鎺ュ彛鍔犲瘑
+api-decrypt:
+  # 鏄惁寮€鍚叏灞€鎺ュ彛鍔犲瘑
+  enabled: true
+  # AES 鍔犲瘑澶存爣璇?
+  headerFlag: encrypt-key
+  # 鍝嶅簲鍔犲瘑鍏挜 闈炲绉扮畻娉曠殑鍏閽?濡傦細SM2锛孯SA 浣跨敤鑰呰鑷鏇存崲
+  # 瀵瑰簲鍓嶇瑙ｅ瘑绉侀挜 MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAmc3CuPiGL/LcIIm7zryCEIbl1SPzBkr75E2VMtxegyZ1lYRD+7TZGAPkvIsBcaMs6Nsy0L78n2qh+lIZMpLH8wIDAQABAkEAk82Mhz0tlv6IVCyIcw/s3f0E+WLmtPFyR9/WtV3Y5aaejUkU60JpX4m5xNR2VaqOLTZAYjW8Wy0aXr3zYIhhQQIhAMfqR9oFdYw1J9SsNc+CrhugAvKTi0+BF6VoL6psWhvbAiEAxPPNTmrkmrXwdm/pQQu3UOQmc2vCZ5tiKpW10CgJi8kCIFGkL6utxw93Ncj4exE/gPLvKcT+1Emnoox+O9kRXss5AiAMtYLJDaLEzPrAWcZeeSgSIzbL+ecokmFKSDDcRske6QIgSMkHedwND1olF8vlKsJUGK3BcdtM8w4Xq7BpSBwsloE=
+  publicKey: ${BANXU_API_PUBLIC_KEY:MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAJnNwrj4hi/y3CCJu868ghCG5dUj8wZK++RNlTLcXoMmdZWEQ/u02RgD5LyLAXGjLOjbMtC+/J9qofpSGTKSx/MCAwEAAQ==}
+  # 璇锋眰瑙ｅ瘑绉侀挜 闈炲绉扮畻娉曠殑鍏閽?濡傦細SM2锛孯SA 浣跨敤鑰呰鑷鏇存崲
+  # 瀵瑰簲鍓嶇鍔犲瘑鍏挜 MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAKoR8mX0rGKLqzcWmOzbfj64K8ZIgOdHnzkXSOVOZbFu/TJhZ7rFAN+eaGkl3C4buccQd/EjEsj9ir7ijT7h96MCAwEAAQ==
+  privateKey: ${BANXU_API_PRIVATE_KEY:MIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEAqhHyZfSsYourNxaY7Nt+PrgrxkiA50efORdI5U5lsW79MmFnusUA355oaSXcLhu5xxB38SMSyP2KvuKNPuH3owIDAQABAkAfoiLyL+Z4lf4Myxk6xUDgLaWGximj20CUf+5BKKnlrK+Ed8gAkM0HqoTt2UZwA5E2MzS4EI2gjfQhz5X28uqxAiEA3wNFxfrCZlSZHb0gn2zDpWowcSxQAgiCstxGUoOqlW8CIQDDOerGKH5OmCJ4Z21v+F25WaHYPxCFMvwxpcw99EcvDQIgIdhDTIqD2jfYjPTY8Jj3EDGPbH2HHuffvflECt3Ek60CIQCFRlCkHpi7hthhYhovyloRYsM+IS9h/0BzlEAuO0ktMQIgSPT3aFAgJYwKpqRYKlLDVcflZFCKY7u3UP8iWi1Qw0Y=}
+
+springdoc:
+  api-docs:
+    # 鏄惁寮€鍚帴鍙ｆ枃妗?
+    enabled: true
+  info:
+    # 鏍囬
+    title: '鏍囬锛歜anxu_鎺ュ彛鏂囨。'
+    # 鎻忚堪
+    description: '鎻忚堪锛氱敤浜庣鐞嗛泦鍥㈡棗涓嬪叕鍙哥殑浜哄憳淇℃伅,鍏蜂綋鍖呮嫭XXX,XXX妯″潡...'
+    # 鐗堟湰
+    version: '鐗堟湰鍙? ${project.version}'
+    # 浣滆€呬俊鎭?
+    contact:
+      name: Lion Li
+      email: crazylionli@163.com
+      url: https://gitee.com/dromara/banxu
+  #杩欓噷瀹氫箟浜嗕袱涓垎缁勶紝鍙畾涔夊涓紝涔熷彲浠ヤ笉瀹氫箟
+  group-configs:
+    - group: 1.婕旂ず妯″潡
+      packages-to-scan: org.dromara.demo
+    - group: 2.閫氱敤妯″潡
+      packages-to-scan: org.dromara.web
+    - group: 3.绯荤粺妯″潡
+      packages-to-scan: org.dromara.system
+    - group: 4.浠ｇ爜鐢熸垚妯″潡
+      packages-to-scan: org.dromara.generator
+    - group: 5.宸ヤ綔娴佹ā鍧?
+      packages-to-scan: org.dromara.workflow
+
+# 闃叉XSS鏀诲嚮
+xss:
+  # 杩囨护寮€鍏?
+  enabled: true
+  # 鎺掗櫎閾炬帴
+  excludeUrls:
+    - /system/notice
+
+--- # Actuator 鐩戞帶绔偣鐨勯厤缃」
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${BANXU_ACTUATOR_EXPOSURE:health,prometheus}
+  endpoint:
+    health:
+      show-details: ${BANXU_ACTUATOR_HEALTH_DETAILS:WHEN_AUTHORIZED}
+    logfile:
+      external-file: ./logs/sys-console.log
+
+--- # 榛樿/鎺ㄨ崘浣跨敤sse鎺ㄩ€?
+sse:
+  enabled: true
+  path: /resource/sse
+
+--- # websocket
+websocket:
+  # 濡傛灉鍏抽棴 闇€瑕佸拰鍓嶇寮€鍏充竴璧峰叧闂?
+  enabled: false
+  # 璺緞
+  path: /resource/websocket
+  # 璁剧疆璁块棶婧愬湴鍧€
+  allowedOrigins: ${BANXU_WS_ALLOWED_ORIGINS:http://localhost,http://127.0.0.1}
+
+--- # warm-flow宸ヤ綔娴侀厤缃?
+warm-flow:
+  # 鏄惁寮€鍚伐浣滄祦锛岄粯璁rue
+  enabled: true
+  # 鏄惁寮€鍚璁″櫒ui
+  ui: true
+  # 鏄惁鏄剧ず娴佺▼鍥鹃《閮ㄦ枃瀛?
+  top-text-show: true
+  # 鏄惁娓叉煋鑺傜偣鎮诞鎻愮ず锛岄粯璁rue
+  node-tooltip: true
+  # 榛樿Authorization锛屽鏋滄湁澶氫釜token锛岀敤閫楀彿鍒嗛殧
+  token-name: ${sa-token.token-name},clientid
